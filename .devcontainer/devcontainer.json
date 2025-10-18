@@ -1,0 +1,31 @@
+{
+  "name": "SysML v2 + Marimo + uv",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "jdkDistro": "tem"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && export PATH=\"$HOME/.local/bin:$PATH\" && uv venv && uv pip install marimo",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "marimo-team.vscode-marimo",
+        "sensmetry.syside-vscode"
+      ],
+      "settings": {
+        "marimo.pythonPath": ".venv/bin/python",
+        "marimo.marimoPath": ".venv/bin/marimo",
+        "python.defaultInterpreterPath": ".venv/bin/python"
+      }
+    }
+  },
+  "forwardPorts": [
+    2718
+  ],
+  "remoteUser": "vscode"
+}
